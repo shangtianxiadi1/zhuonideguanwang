@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灼泥</title>
+<meta name="description" content="灼泥 · 独立开发者，双平台创作者。记忆管家、云盘管家。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0C0E'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23FF7A45'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<style>
+  :root{
+    --bg:#0B0C0E;
+    --surface:#101216;
+    --surface-2:#15181D;
+    --line:#23272D;
+    --line-soft:#191D22;
+    --fg:#EDEBE7;
+    --muted:#8B9199;
+    --muted-dim:#666C74;
+    --accent:#FF7A45;
+    --serif:"Noto Serif SC","Songti SC","Source Han Serif SC",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    --pad:clamp(20px,5vw,56px);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);
+    font-family:var(--sans);font-weight:300;
+    font-size:16px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:rgba(255,122,69,.28)}
+
+  /* ===== 导航 ===== */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;padding:0 var(--pad);height:60px;
+    background:rgba(11,12,14,.74);
+    backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .brand{
+    font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.14em;
+    display:flex;align-items:center;gap:9px;
+  }
+  .brand i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:block}
+  .nav-links{display:flex;align-items:center;gap:4px}
+  .nav-links a{
+    font-size:14px;color:var(--muted);padding:8px 12px;
+    border-radius:7px;transition:color .18s ease,background .18s ease;
+  }
+  .nav-links a:hover{color:var(--fg);background:var(--surface-2)}
+  .nav-links a[aria-current="page"]{color:var(--fg)}
+  .nav-links a[aria-current="page"]::after{
+    content:"";display:block;height:1px;background:var(--accent);
+    margin-top:5px;transform:translateY(4px);
+  }
+
+  /* ===== 视图 ===== */
+  main{min-height:calc(100vh - 60px - 96px)}
+  .view{display:none;animation:rise .42s cubic-bezier(.22,.61,.36,1) both}
+  .view.on{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .view{animation:none}
+    *{transition:none!important}
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 var(--pad)}
+
+  /* ===== 主页 hero ===== */
+  .hero{padding:clamp(56px,11vh,120px) 0 clamp(36px,6vh,64px)}
+  .kicker{
+    font-size:13px;color:var(--muted-dim);letter-spacing:.06em;margin:0 0 18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .kicker span{display:block;width:28px;height:1px;background:var(--line)}
+  .hero h1{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(64px,15vw,132px);
+    line-height:.94;letter-spacing:.04em;margin:0;
+  }
+  .hero p.lead{
+    margin:26px 0 0;max-width:32em;color:var(--muted);
+    font-size:clamp(15px,1.7vw,17px);line-height:1.85;
+  }
+  .hero p.lead strong{color:var(--fg);font-weight:400}
+
+  /* ===== 产品入口 ===== */
+  .entries{
+    border-top:1px solid var(--line-soft);
+    display:grid;grid-template-columns:1fr 1fr;
+  }
+  .entry{
+    position:relative;display:flex;flex-direction:column;
+    padding:clamp(28px,4vw,44px) clamp(22px,3.4vw,40px) clamp(22px,3vw,30px);
+    background:var(--surface);transition:background .22s ease;
+    min-height:clamp(200px,26vh,260px);
+  }
+  .entry + .entry{border-left:1px solid var(--line-soft)}
+  .entry:hover{background:var(--surface-2)}
+  .entry:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .entry .tag{
+    font-size:12px;letter-spacing:.1em;color:var(--muted-dim);margin:0 0 14px;
+  }
+  .entry h2{
+    font-family:var(--serif);font-weight:600;font-size:clamp(23px,3vw,30px);
+    margin:0 0 12px;letter-spacing:.04em;
+  }
+  .entry .desc{margin:0;color:var(--muted);font-size:14.5px;line-height:1.8;max-width:26em}
+  .entry .foot{
+    margin-top:auto;padding-top:24px;display:flex;align-items:center;
+    justify-content:space-between;gap:12px;
+    font-size:13px;color:var(--muted-dim);
+  }
+  .entry .foot .host{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;letter-spacing:-.01em}
+  .entry:hover .foot .go{color:var(--accent)}
+  .entry .foot .go{display:inline-flex;align-items:center;gap:6px;transition:color .22s ease}
+  .entry:hover h2{color:#fff}
+
+  /* 主页底部一行状态 */
+  .strip{
+    border-top:1px solid var(--line-soft);
+    padding:22px 0 0;margin-top:clamp(28px,5vh,48px);
+    display:flex;flex-wrap:wrap;gap:10px 28px;
+    font-size:13px;color:var(--muted-dim);
+  }
+  .strip b{color:var(--muted);font-weight:400}
+
+  /* ===== 介绍页 ===== */
+  .page-head{padding:clamp(48px,9vh,96px) 0 clamp(24px,4vh,40px)}
+  .page-head h1{
+    font-family:var(--serif);font-weight:600;font-size:clamp(34px,6vw,54px);
+    letter-spacing:.04em;margin:0;
+  }
+  .page-head .sub{color:var(--muted-dim);font-size:14px;margin:14px 0 0}
+  .prose{
+    max-width:34em;padding-bottom:clamp(56px,10vh,110px);
+    font-family:var(--serif);font-size:clamp(16px,1.9vw,18px);
+    line-height:2;color:#D8D5D0;
+  }
+  .prose p{margin:0 0 1.7em;text-align:justify;text-justify:inter-ideograph}
+  .prose p:last-child{margin-bottom:0}
+
+  /* ===== 联系页 ===== */
+  .contact-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;
+    background:var(--line-soft);
+    border:1px solid var(--line-soft);
+    margin-bottom:28px;
+  }
+  .c-card{
+    background:var(--surface);padding:clamp(26px,4vw,40px);
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+  }
+  .c-card h2{
+    font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.05em;
+    margin:0 0 6px;
+  }
+  .c-card .note{font-size:13px;color:var(--muted-dim);margin:0 0 20px}
+  .qr{
+    width:min(100%,232px);aspect-ratio:1;display:block;
+    border-radius:10px;overflow:hidden;background:#fff;
+    border:1px solid var(--line);padding:9px;
+  }
+  .qr.dark{background:#17181B;border-color:#252A31;padding:11px}
+  .qr img{width:100%;height:100%;display:block;object-fit:contain;border-radius:3px}
+  .copybtn{
+    margin-top:20px;width:100%;max-width:300px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 16px;min-height:46px;
+    background:transparent;border:1px solid var(--line);border-radius:9px;
+    color:var(--fg);font-family:inherit;font-size:15px;font-weight:300;
+    cursor:pointer;transition:border-color .2s ease,background .2s ease,color .2s ease;
+  }
+  .copybtn.col{flex-direction:column;gap:1px;line-height:1.5;padding:12px 16px}
+  .copybtn.col .val{font-size:15px;letter-spacing:.01em}
+  .copybtn.col .hint{font-size:11.5px;letter-spacing:.08em}
+  .copybtn:hover{border-color:#3A4048;background:var(--surface-2)}
+  .copybtn:active{transform:scale(.995)}
+  .copybtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .copybtn .val{color:var(--fg)}
+  .copybtn .hint{font-size:12px;color:var(--muted-dim)}
+  .copybtn:hover .hint{color:var(--muted)}
+  .mono{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-size:14px;letter-spacing:-.01em}
+
+  .mail{
+    background:var(--surface);border:1px solid var(--line-soft);
+    display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 18px;
+    padding:clamp(22px,3.4vw,30px) clamp(22px,3.4vw,36px);
+    margin-bottom:clamp(48px,9vh,96px);
+  }
+  .mail .label{font-size:13px;color:var(--muted-dim);grid-column:1/-1}
+  .mail .addr{
+    font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;
+    font-size:clamp(15px,2.6vw,20px);color:var(--fg);letter-spacing:-.01em;
+    word-break:break-all;flex:1 1 auto;
+  }
+  .mail .copybtn{margin:0;width:auto;max-width:none;flex:0 0 auto;min-height:42px;padding:10px 26px}
+
+  /* ===== 页脚 ===== */
+  footer{
+    border-top:1px solid var(--line-soft);padding:26px var(--pad);
+    display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;
+    font-size:13px;color:var(--muted-dim);
+  }
+  footer .links{display:flex;gap:20px}
+  footer a:hover{color:var(--fg)}
+
+  /* ===== toast ===== */
+  #toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);
+    background:#1E2228;border:1px solid #2E343C;color:var(--fg);
+    padding:11px 20px;border-radius:999px;font-size:13.5px;
+    opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
+    z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:720px){
+    .entries{grid-template-columns:1fr}
+    .entry + .entry{border-left:0;border-top:1px solid var(--line-soft)}
+    .entry{min-height:auto}
+    .contact-grid{grid-template-columns:1fr}
+    .nav{height:56px}
+    .brand{font-size:16px;letter-spacing:.1em}
+    .nav-links a{padding:7px 9px;font-size:13.5px}
+    .mail{grid-template-columns:1fr}
+    .mail .copybtn{width:100%;max-width:none;margin-top:10px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="#/"><i></i>灼泥</a>
+  <div class="nav-links">
+    <a href="#/" data-route="/">主页</a>
+    <a href="#/about" data-route="/about">介绍</a>
+    <a href="#/contact" data-route="/contact">联系官方</a>
+  </div>
+</nav>
+
+<main>
+<!-- ===== 视图：主页 ===== -->
+<section class="view" id="v-home">
+  <div class="wrap">
+    <header class="hero">
+      <p class="kicker"><span></span>独立开发者，双平台创作者</p>
+      <h1>灼泥</h1>
+      <p class="lead">我把脑子里那些零碎的想法，一个个做成能装进口袋的东西。<br><strong>视频和代码，两边一起更新。</strong></p>
+    </header>
+
+    <div class="entries">
+      <a class="entry" href="https://shangtianxiadi1.github.io/jiyiguanjiaapkxiazai/">
+        <p class="tag">Android 应用，已上线</p>
+        <h2>记忆管家</h2>
+        <p class="desc">本地加密的笔记、日志和提醒，支持云端同步和加密聊天。没有广告，官网直接下。</p>
+        <div class="foot">
+          <span class="host">jiyiguanjiaapkxiazai</span>
+          <span class="go">进入官网
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+      <a class="entry" href="https://shangtianxiadi1.github.io/yunpanguanjia/">
+        <p class="tag">Android 应用，开源</p>
+        <h2>云盘管家</h2>
+        <p class="desc">基于 WebDAV 目录树的多云盘管理客户端，不自建服务端，数据就放在你自己的云盘里。</p>
+        <div class="foot">
+          <span class="host">yunpanguanjia</span>
+          <span class="go">进入官网
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <div class="strip">
+      <span>在做的：记忆管家 <b>社区闭环、液态玻璃导航</b></span>
+      <span>首场直播：<b>2030 年 3 月 2 日</b></span>
+      <span>合作：<b><a href="#/contact" style="border-bottom:1px solid #33383F">联系官方</a></b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：介绍 ===== -->
+<section class="view" id="v-about">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>介绍</h1>
+      <p class="sub">关于我，和我在做的两件事</p>
+    </header>
+    <div class="prose">
+      <p>我是双平台更新的创作者，视频内容两边同步发布，素材和文案保持一致，你在哪个平台方便就去哪里看。目前暂未开播，计划在 2030年3月2日 开启我的第一场直播。</p>
+      <p>业余时间我在构思、打磨「记忆管家」这款应用，所有功能想法、交互设计、需求细节都由我来定，再交给 AI 辅助实现开发。目前已经规划好社区动态发布、审核流转、评论互动、申诉等社区闭环功能，同时在落地液态玻璃底部导航动效，默认深色风格，向下兼容到 Android 6。</p>
+      <p>应用的数据托管在坚果云，同时接入百度翻译提供翻译能力，依托这两个第三方服务来支撑对应的功能。项目的安装包、更新说明都会放在这个站点。</p>
+      <p>我喜欢把脑子里各种各样的想法整理成产品，一边更新视频，一边构思新功能。欢迎你来看看我的作品，也欢迎体验这个我构思出来的应用。如果你想合作开发，可以在联系官方页找到对应的联系方式。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：联系官方 ===== -->
+<section class="view" id="v-contact">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>联系官方</h1>
+      <p class="sub">二维码可以直接扫，文字点一下就复制</p>
+    </header>
+
+    <div class="contact-grid">
+      <div class="c-card">
+        <h2>灵又</h2>
+        <p class="note">社交 App 名片，扫码找我聊</p>
+        <div class="qr">
+          <img src="assets/lingyou-qr.webp" alt="灵又名片二维码" width="560" height="560">
+        </div>
+        <button class="copybtn col" data-copy="我们约好藏一片晚霞天突然亮了">
+          <span class="val">我们约好藏一片晚霞天突然亮了</span>
+          <span class="hint">点按复制</span>
+        </button>
+      </div>
+
+      <div class="c-card">
+        <h2>记忆管家 APP 反馈群</h2>
+        <p class="note">QQ 群，扫码加入</p>
+        <div class="qr dark">
+          <img src="assets/qq-qr.webp" alt="记忆管家 QQ 反馈群二维码" width="560" height="560">
+        </div>
+        <button class="copybtn col" data-copy="1125037128">
+          <span class="val mono">1125037128</span>
+          <span class="hint">点按复制群号</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mail">
+      <span class="label">邮箱 · 合作开发</span>
+      <span class="addr" id="mailAddr">3891703089@qq.com</span>
+      <button class="copybtn" data-copy="3891703089@qq.com">
+        <span class="hint">复制</span>
+      </button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 灼泥</span>
+  <div class="links">
+    <a href="https://shangtianxiadi1.github.io/jiyiguanjiaapkxiazai/">记忆管家</a>
+    <a href="https://shangtianxiadi1.github.io/yunpanguanjia/">云盘管家</a>
+    <a href="#/contact">联系官方</a>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== 路由 ===== */
+var ROUTES = {"/":"v-home","/about":"v-about","/contact":"v-contact"};
+function route(){
+  var h = location.hash.replace(/^#/,"") || "/";
+  var id = ROUTES[h] || ROUTES["/"];
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("on", v.id===id); });
+  document.querySelectorAll(".nav-links a").forEach(function(a){
+    if(a.getAttribute("data-route") === h) a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
+  window.scrollTo({top:0,behavior:"auto"});
+  document.title = h==="/about" ? "介绍 · 灼泥" : h==="/contact" ? "联系官方 · 灼泥" : "灼泥";
+}
+window.addEventListener("hashchange", route);
+route();
+
+/* ===== 复制 ===== */
+var toastEl = document.getElementById("toast"), tTimer;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("on");
+  clearTimeout(tTimer);
+  tTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 1600);
+}
+function legacyCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly","");
+  ta.style.cssText = "position:fixed;top:-1000px;opacity:0";
+  document.body.appendChild(ta);
+  ta.select();
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var text = btn.getAttribute("data-copy");
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        toast("已复制");
+      }).catch(function(){
+        toast(legacyCopy(text) ? "已复制" : "复制失败，请长按选中");
+      });
+    } else {
+      toast(legacyCopy(text) ? "已复制" : "复制失败，请长按选中");
+    }
+  });
+});
+</script>
+</body>
+</html>
