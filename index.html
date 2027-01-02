@@ -221,7 +221,32 @@
   }
   .toplink:hover .go{color:var(--accent);transform:translateX(3px)}
   .rec-wrap{max-width:768px}
-  .rec-head{padding-top:clamp(38px,6vh,64px)}
+  .rec-list{display:flex;flex-direction:column;gap:14px;padding-top:clamp(26px,4.5vh,46px);padding-bottom:clamp(56px,9vh,100px)}
+  .rec-card{
+    display:block;position:relative;overflow:hidden;
+    min-height:clamp(196px,27vh,240px);
+    padding:clamp(24px,3.4vw,34px) clamp(22px,3.2vw,34px);
+    background:var(--surface);border:1px solid var(--line-soft);border-radius:10px;
+    transition:background .2s ease,border-color .2s ease,transform .2s ease;
+  }
+  .rec-card:hover{background:var(--surface-2);border-color:#2E343C;transform:translateY(-1px)}
+  .rec-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .rec-card .tag{font-size:12px;letter-spacing:.1em;color:var(--muted-dim);margin:0 0 10px}
+  .rec-card h2{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.8vw,27px);letter-spacing:.04em;margin:0 0 10px}
+  .rec-card .desc{margin:0;color:var(--muted);font-size:14.5px;line-height:1.8;max-width:23em}
+  .rec-mark{
+    position:absolute;right:clamp(20px,3vw,40px);top:50%;transform:translateY(-50%);
+    font-family:var(--serif);font-weight:600;font-size:clamp(96px,9vw,132px);line-height:1;
+    color:#1B2027;pointer-events:none;user-select:none;
+  }
+  .rec-card .rec-go{display:inline-flex;align-items:center;gap:7px;margin-top:20px;font-size:13px;color:var(--muted-dim);transition:color .2s ease}
+  .rec-card:hover .rec-go{color:var(--accent)}
+  .crumb{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted-dim);margin-top:clamp(16px,3vh,24px)}
+  .crumb a{color:var(--muted);transition:color .18s ease}
+  .crumb a:hover{color:var(--accent)}
+  .crumb .sep{color:#33383F}
+  .crumb + .toplink{margin-top:12px}
+  .rec-head{padding-top:clamp(32px,5vh,52px)}
   .rec-prose{padding-bottom:0}
   .join{
     margin-top:clamp(16px,3vh,28px);
@@ -279,6 +304,7 @@
     .brand{font-size:16px;letter-spacing:.1em}
     .nav-links a{padding:7px 8px;font-size:13.5px}
     .nav-more{display:none}
+    .rec-mark{display:none}
     .toplink{font-size:14px;padding:13px 16px}
     .toplink .go{font-size:12px}
     .mail{grid-template-columns:1fr}
@@ -401,9 +427,37 @@
   </div>
 </section>
 
-<!-- ===== 视图：站主推荐的 APP / 网站 ===== -->
+<!-- ===== 视图：站主推荐（列表） ===== -->
 <section class="view" id="v-apps">
   <div class="wrap rec-wrap">
+    <header class="page-head rec-head">
+      <h1>站主推荐</h1>
+      <p class="sub">我用过、觉得值得分享的 App 和网站</p>
+    </header>
+
+    <div class="rec-list">
+      <a class="rec-card" href="#/apps/lingyou">
+        <p class="tag">聊天 App</p>
+        <h2>灵又APP</h2>
+        <p class="desc">熟人社交、陌生人社交、AI 辅助回答和个人 AI 管家，核心玩法是「身份短句」。</p>
+        <span class="rec-mark" aria-hidden="true">灵</span>
+        <span class="rec-go">查看介绍
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：站主推荐 · 灵又 ===== -->
+<section class="view" id="v-apps-lingyou">
+  <div class="wrap rec-wrap">
+    <nav class="crumb">
+      <a href="#/apps">站主推荐</a>
+      <span class="sep">/</span>
+      <span>灵又</span>
+    </nav>
+
     <a class="toplink" href="https://www.h3d.cc" target="_blank" rel="noopener">
       <span>前往“灵又”官网→</span>
       <span class="go">www.h3d.cc</span>
@@ -431,7 +485,7 @@
     </section>
   </div>
 </section>
-</main>
+</main></main>
 
 <footer>
   <span>© 2026 灼泥</span>
@@ -446,17 +500,19 @@
 
 <script>
 /* ===== 路由 ===== */
-var ROUTES = {"/":"v-home","/about":"v-about","/contact":"v-contact","/apps":"v-apps"};
+var ROUTES = {"/":"v-home","/about":"v-about","/contact":"v-contact","/apps":"v-apps","/apps/lingyou":"v-apps-lingyou"};
 function route(){
   var h = location.hash.replace(/^#/,"") || "/";
   var id = ROUTES[h] || ROUTES["/"];
   document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("on", v.id===id); });
   document.querySelectorAll(".nav-links a").forEach(function(a){
-    if(a.getAttribute("data-route") === h) a.setAttribute("aria-current","page");
+    var r = a.getAttribute("data-route");
+    if(r === h || (r !== "/" && h.indexOf(r + "/") === 0)) a.setAttribute("aria-current","page");
     else a.removeAttribute("aria-current");
   });
   window.scrollTo({top:0,behavior:"auto"});
-  document.title = h==="/about" ? "介绍 · 灼泥" : h==="/contact" ? "联系官方 · 灼泥" : h==="/apps" ? "灵又 · 灼泥" : "灼泥";
+  var TITLES = {"/":"灼泥","/about":"介绍 · 灼泥","/contact":"联系官方 · 灼泥","/apps":"站主推荐 · 灼泥","/apps/lingyou":"灵又 · 灼泥"};
+  document.title = TITLES[h] || "灼泥";
 }
 window.addEventListener("hashchange", route);
 route();
