@@ -255,8 +255,13 @@
     padding-bottom:clamp(56px,9vh,100px);
     display:flex;flex-direction:column;align-items:center;
   }
+  .join-row{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:clamp(22px,4vw,56px);width:100%;
+  }
+  .join-item{display:flex;flex-direction:column;align-items:center}
   .join-title{
-    font-family:var(--serif);font-weight:600;font-size:clamp(20px,3vw,24px);
+    font-family:var(--serif);font-weight:600;font-size:clamp(19px,2.4vw,23px);
     letter-spacing:.08em;color:var(--fg);
     display:inline-flex;align-items:center;gap:10px;
     margin-bottom:22px;padding:6px 2px;
@@ -305,6 +310,7 @@
     .nav-links a{padding:7px 8px;font-size:13.5px}
     .nav-more{display:none}
     .rec-mark{display:none}
+    .join-row{grid-template-columns:1fr;gap:34px}
     .toplink{font-size:14px;padding:13px 16px}
     .toplink .go{font-size:12px}
     .mail{grid-template-columns:1fr}
@@ -475,13 +481,26 @@
     </div>
 
     <section class="join">
-      <a class="join-title" href="https://t.h3d.cc/g/join/uglX8u-RDaQtJRURi94QUWE0nFRuZPflSLYltMxuLWI" target="_blank" rel="noopener">
-        加入聊天
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="join-qr" href="https://t.h3d.cc/g/join/uglX8u-RDaQtJRURi94QUWE0nFRuZPflSLYltMxuLWI" target="_blank" rel="noopener">
-        <img src="assets/lingyou-group-qr.webp" alt="灵又群二维码，点击加入聊天" width="560" height="560">
-      </a>
+      <div class="join-row">
+        <div class="join-item">
+          <a class="join-title" href="https://t.h3d.cc/g/join/uglX8u-RDaQtJRURi94QUWE0nFRuZPflSLYltMxuLWI" target="_blank" rel="noopener">
+            加入聊天
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="join-qr" href="https://t.h3d.cc/g/join/uglX8u-RDaQtJRURi94QUWE0nFRuZPflSLYltMxuLWI" target="_blank" rel="noopener">
+            <img src="assets/lingyou-group-qr.webp" alt="灵又群二维码，点击加入聊天" width="560" height="560">
+          </a>
+        </div>
+        <div class="join-item">
+          <a class="join-title" href="https://t.h3d.cc/g/join/k4PUHEhH-0el1W2Zd4hN74Z5svN0pm2ynPpt0tRJXEQ" target="_blank" rel="noopener">
+            加入安卓反馈群
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="join-qr" href="https://t.h3d.cc/g/join/k4PUHEhH-0el1W2Zd4hN74Z5svN0pm2ynPpt0tRJXEQ" target="_blank" rel="noopener">
+            <img src="assets/lingyou-android-group-qr.webp" alt="灵又安卓反馈群二维码，点击加入" width="560" height="560">
+          </a>
+        </div>
+      </div>
     </section>
   </div>
 </section>
