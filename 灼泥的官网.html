@@ -471,6 +471,16 @@
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
         </span>
       </a>
+
+      <a class="rec-card" href="#/apps/qujianma">
+        <p class="tag">取件工具</p>
+        <h2>取件码管家</h2>
+        <p class="desc">自动生成取件清单，省心漏件！填邀请码还能领会员。</p>
+        <span class="rec-mark" aria-hidden="true">取</span>
+        <span class="rec-go">查看介绍
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
     </div>
   </div>
 </section>
@@ -524,6 +534,41 @@
     </section>
   </div>
 </section>
+
+<!-- ===== 视图：站主推荐 · 取件码管家 ===== -->
+<section class="view" id="v-apps-qujianma">
+  <div class="wrap rec-wrap">
+    <nav class="crumb">
+      <a href="#/apps">站主推荐</a>
+      <span class="sep">/</span>
+      <span>取件码管家</span>
+    </nav>
+
+    <a class="toplink" href="https://666888.kicp.fun" target="_blank" rel="noopener">
+      <span>前往“取件码管家”官网→</span>
+      <span class="go">666888.kicp.fun</span>
+    </a>
+
+    <header class="page-head rec-head">
+      <h1>取件码管家</h1>
+      <p class="sub">推荐一个超好用的取件工具</p>
+    </header>
+
+    <div class="prose rec-prose">
+      <p>自动生成取件清单，省心漏件！</p>
+      <p>你注册登陆之后，填我的邀请码就能领会员，邀请好友还能拿永久会员！</p>
+    </div>
+
+    <div class="mail" style="margin-top:clamp(24px,4.4vh,40px)">
+      <span class="label">邀请码 · 注册登陆后填写</span>
+      <span class="addr" style="letter-spacing:.22em">RQHZ</span>
+      <button class="copybtn" data-copy="RQHZ">
+        <span class="hint">复制</span>
+      </button>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 视图：小游戏（列表） ===== -->
 <section class="view" id="v-games">
   <div class="wrap rec-wrap">
@@ -573,7 +618,7 @@
 
 <script>
 /* ===== 路由 ===== */
-var ROUTES = {"/":"v-home","/about":"v-about","/contact":"v-contact","/apps":"v-apps","/apps/lingyou":"v-apps-lingyou","/games":"v-games","/games/fangkuai":"v-games-fangkuai"};
+var ROUTES = {"/":"v-home","/about":"v-about","/contact":"v-contact","/apps":"v-apps","/apps/lingyou":"v-apps-lingyou","/apps/qujianma":"v-apps-qujianma","/games":"v-games","/games/fangkuai":"v-games-fangkuai"};
 function route(){
   var h = location.hash.replace(/^#/,"") || "/";
   var id = ROUTES[h] || ROUTES["/"];
@@ -584,7 +629,7 @@ function route(){
     else a.removeAttribute("aria-current");
   });
   window.scrollTo({top:0,behavior:"auto"});
-  var TITLES = {"/":"灼泥","/about":"介绍 · 灼泥","/contact":"联系官方 · 灼泥","/apps":"站主推荐 · 灼泥","/apps/lingyou":"灵又 · 灼泥","/games":"小游戏 · 灼泥","/games/fangkuai":"方块跳跳跳 · 灼泥"};
+  var TITLES = {"/":"灼泥","/about":"介绍 · 灼泥","/contact":"联系官方 · 灼泥","/apps":"站主推荐 · 灼泥","/apps/lingyou":"灵又 · 灼泥","/apps/qujianma":"取件码管家 · 灼泥","/games":"小游戏 · 灼泥","/games/fangkuai":"方块跳跳跳 · 灼泥"};
   document.title = TITLES[h] || "灼泥";
   syncGame(h);
 }
