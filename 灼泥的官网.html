@@ -202,6 +202,55 @@
   }
   .mail .copybtn{margin:0;width:auto;max-width:none;flex:0 0 auto;min-height:42px;padding:10px 26px}
 
+  /* ===== 推荐页 ===== */
+  .toplink{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    margin-top:clamp(18px,3.4vh,30px);
+    padding:15px clamp(18px,2.4vw,24px);
+    background:var(--surface);border:1px solid var(--line-soft);
+    border-radius:9px;font-size:15px;color:var(--fg);
+    transition:background .2s ease,border-color .2s ease;
+  }
+  .toplink:hover{background:var(--surface-2);border-color:#2E343C}
+  .toplink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .toplink .go{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--muted);font-size:13px;
+    font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;
+    transition:color .2s ease,transform .2s ease;
+  }
+  .toplink:hover .go{color:var(--accent);transform:translateX(3px)}
+  .rec-wrap{max-width:768px}
+  .rec-head{padding-top:clamp(38px,6vh,64px)}
+  .rec-prose{padding-bottom:0}
+  .join{
+    margin-top:clamp(16px,3vh,28px);
+    border-top:1px solid var(--line-soft);
+    padding-top:clamp(34px,5.5vh,56px);
+    padding-bottom:clamp(56px,9vh,100px);
+    display:flex;flex-direction:column;align-items:center;
+  }
+  .join-title{
+    font-family:var(--serif);font-weight:600;font-size:clamp(20px,3vw,24px);
+    letter-spacing:.08em;color:var(--fg);
+    display:inline-flex;align-items:center;gap:10px;
+    margin-bottom:22px;padding:6px 2px;
+    border-bottom:1px solid transparent;transition:border-color .2s ease,color .2s ease;
+  }
+  .join-title svg{transition:transform .2s ease}
+  .join-title:hover{border-bottom-color:var(--accent)}
+  .join-title:hover svg{transform:translateX(4px)}
+  .join-title:hover,.join-title:hover svg{color:var(--accent)}
+  .join-qr{
+    display:block;width:min(100%,232px);aspect-ratio:1;padding:7px;
+    background:#fff;border:1px solid var(--line);border-radius:10px;
+    transition:transform .22s ease,border-color .22s ease;
+  }
+  .join-qr:hover{transform:translateY(-2px);border-color:#3A4048}
+  .join-qr:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .join-qr img{width:100%;height:100%;display:block;object-fit:contain;border-radius:3px}
+  .join-note{font-size:13px;color:var(--muted-dim);margin:16px 0 0}
+
   /* ===== 页脚 ===== */
   footer{
     border-top:1px solid var(--line-soft);padding:26px var(--pad);
@@ -228,7 +277,10 @@
     .contact-grid{grid-template-columns:1fr}
     .nav{height:56px}
     .brand{font-size:16px;letter-spacing:.1em}
-    .nav-links a{padding:7px 9px;font-size:13.5px}
+    .nav-links a{padding:7px 8px;font-size:13.5px}
+    .nav-more{display:none}
+    .toplink{font-size:14px;padding:13px 16px}
+    .toplink .go{font-size:12px}
     .mail{grid-template-columns:1fr}
     .mail .copybtn{width:100%;max-width:none;margin-top:10px}
   }
@@ -242,6 +294,7 @@
     <a href="#/" data-route="/">主页</a>
     <a href="#/about" data-route="/about">介绍</a>
     <a href="#/contact" data-route="/contact">联系官方</a>
+    <a href="#/apps" data-route="/apps">站主推荐<span class="nav-more">的APP/网站</span></a>
   </div>
 </nav>
 
@@ -347,6 +400,37 @@
     </div>
   </div>
 </section>
+
+<!-- ===== 视图：站主推荐的 APP / 网站 ===== -->
+<section class="view" id="v-apps">
+  <div class="wrap rec-wrap">
+    <a class="toplink" href="https://www.h3d.cc" target="_blank" rel="noopener">
+      <span>前往“灵又”官网→</span>
+      <span class="go">www.h3d.cc</span>
+    </a>
+
+    <header class="page-head rec-head">
+      <h1>灵又</h1>
+      <p class="sub">站主推荐的聊天 App</p>
+    </header>
+
+    <div class="prose rec-prose">
+      <p>“灵又”这个聊天APP，不仅有熟人社交，还有陌生人社交，还有AI辅助回答功能，和个人AI管家功能，首页还可以刷动态，开发者还会不定期的，派发身份短句的这个活动，</p>
+      <p>身份短句是个什么东西呢？说人话就是你这个账号的凭证，别人可以通过这一句话来搜索你，你可以理解成你这个账号的数字身份证，别人想添加你的好友，就可以通过搜索你的身份短句来实现，</p>
+      <p>在这个APP里面，你可以单聊、群聊、发动态，不说别的，就说这个身份短句的这个，绝对是前不见古人，后不见来者的，这么有创新力的APP，快下载玩玩吧😁</p>
+    </div>
+
+    <section class="join">
+      <a class="join-title" href="https://t.h3d.cc/g/join/uglX8u-RDaQtJRURi94QUWE0nFRuZPflSLYltMxuLWI" target="_blank" rel="noopener">
+        加入聊天
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="join-qr" href="https://t.h3d.cc/g/join/uglX8u-RDaQtJRURi94QUWE0nFRuZPflSLYltMxuLWI" target="_blank" rel="noopener">
+        <img src="assets/lingyou-group-qr.webp" alt="灵又群二维码，点击加入聊天" width="560" height="560">
+      </a>
+    </section>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -362,7 +446,7 @@
 
 <script>
 /* ===== 路由 ===== */
-var ROUTES = {"/":"v-home","/about":"v-about","/contact":"v-contact"};
+var ROUTES = {"/":"v-home","/about":"v-about","/contact":"v-contact","/apps":"v-apps"};
 function route(){
   var h = location.hash.replace(/^#/,"") || "/";
   var id = ROUTES[h] || ROUTES["/"];
@@ -372,7 +456,7 @@ function route(){
     else a.removeAttribute("aria-current");
   });
   window.scrollTo({top:0,behavior:"auto"});
-  document.title = h==="/about" ? "介绍 · 灼泥" : h==="/contact" ? "联系官方 · 灼泥" : "灼泥";
+  document.title = h==="/about" ? "介绍 · 灼泥" : h==="/contact" ? "联系官方 · 灼泥" : h==="/apps" ? "灵又 · 灼泥" : "灼泥";
 }
 window.addEventListener("hashchange", route);
 route();
