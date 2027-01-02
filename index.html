@@ -281,6 +281,22 @@
   .join-qr img{width:100%;height:100%;display:block;object-fit:contain;border-radius:3px}
   .join-note{font-size:13px;color:var(--muted-dim);margin:16px 0 0}
 
+  /* ===== 小游戏 ===== */
+  .game-wrap{max-width:1180px}
+  .game-shell{
+    margin-top:16px;border:1px solid var(--line-soft);border-radius:10px;
+    overflow:hidden;background:#a9a9a6;
+    height:calc(100vh - 60px - 132px);
+    height:calc(100dvh - 60px - 132px);
+    min-height:460px;
+  }
+  .game-shell iframe{display:block;width:100%;height:100%;border:0}
+  .game-note{
+    font-size:13px;color:var(--muted-dim);line-height:1.8;
+    margin:14px 0 clamp(34px,6vh,64px);
+  }
+  .game-note b{color:var(--muted);font-weight:400}
+
   /* ===== 页脚 ===== */
   footer{
     border-top:1px solid var(--line-soft);padding:26px var(--pad);
@@ -305,12 +321,15 @@
     .entry + .entry{border-left:0;border-top:1px solid var(--line-soft)}
     .entry{min-height:auto}
     .contact-grid{grid-template-columns:1fr}
-    .nav{height:56px}
-    .brand{font-size:16px;letter-spacing:.1em}
-    .nav-links a{padding:7px 8px;font-size:13.5px}
+    .nav{height:56px;gap:10px}
+    .brand{font-size:15px;letter-spacing:.08em;gap:7px}
+    .brand i{width:6px;height:6px}
+    .nav-links{gap:0;flex-wrap:nowrap}
+    .nav-links a{padding:7px 5px;font-size:12.5px;white-space:nowrap;letter-spacing:0}
     .nav-more{display:none}
     .rec-mark{display:none}
     .join-row{grid-template-columns:1fr;gap:34px}
+    .game-shell{height:calc(100vh - 56px - 132px);height:calc(100dvh - 56px - 132px);min-height:380px}
     .toplink{font-size:14px;padding:13px 16px}
     .toplink .go{font-size:12px}
     .mail{grid-template-columns:1fr}
@@ -327,6 +346,7 @@
     <a href="#/about" data-route="/about">介绍</a>
     <a href="#/contact" data-route="/contact">联系官方</a>
     <a href="#/apps" data-route="/apps">站主推荐<span class="nav-more">的APP/网站</span></a>
+    <a href="#/games" data-route="/games">小游戏</a>
   </div>
 </nav>
 
@@ -504,7 +524,41 @@
     </section>
   </div>
 </section>
-</main></main>
+<!-- ===== 视图：小游戏（列表） ===== -->
+<section class="view" id="v-games">
+  <div class="wrap rec-wrap">
+    <header class="page-head rec-head">
+      <h1>小游戏</h1>
+      <p class="sub">我自己写的小游戏，点进去直接在网页里玩</p>
+    </header>
+
+    <div class="rec-list">
+      <a class="rec-card" href="#/games/fangkuai">
+        <p class="tag">跳跃跑酷</p>
+        <h2>方块跳跳跳</h2>
+        <p class="desc">小方块自动向右跑，跳过黑色地刺，踩过橙色鞍马存点，跑满 10000 米到终点插旗。</p>
+        <span class="rec-mark" aria-hidden="true">跳</span>
+        <span class="rec-go">开始游戏
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：小游戏 · 方块跳跳跳 ===== -->
+<section class="view" id="v-games-fangkuai">
+  <div class="wrap game-wrap">
+    <nav class="crumb">
+      <a href="#/games">小游戏</a>
+      <span class="sep">/</span>
+      <span>方块跳跳跳</span>
+    </nav>
+    <div class="game-shell" id="gameShell"></div>
+    <p class="game-note">玩法在游戏里点「玩法说明」看；<b>Z / ESC</b> 暂停，<b>J</b> 加速。换游戏点上面的「小游戏」。</p>
+  </div>
+</section>
+</main>
 
 <footer>
   <span>© 2026 灼泥</span>
@@ -519,7 +573,7 @@
 
 <script>
 /* ===== 路由 ===== */
-var ROUTES = {"/":"v-home","/about":"v-about","/contact":"v-contact","/apps":"v-apps","/apps/lingyou":"v-apps-lingyou"};
+var ROUTES = {"/":"v-home","/about":"v-about","/contact":"v-contact","/apps":"v-apps","/apps/lingyou":"v-apps-lingyou","/games":"v-games","/games/fangkuai":"v-games-fangkuai"};
 function route(){
   var h = location.hash.replace(/^#/,"") || "/";
   var id = ROUTES[h] || ROUTES["/"];
@@ -530,8 +584,30 @@ function route(){
     else a.removeAttribute("aria-current");
   });
   window.scrollTo({top:0,behavior:"auto"});
-  var TITLES = {"/":"灼泥","/about":"介绍 · 灼泥","/contact":"联系官方 · 灼泥","/apps":"站主推荐 · 灼泥","/apps/lingyou":"灵又 · 灼泥"};
+  var TITLES = {"/":"灼泥","/about":"介绍 · 灼泥","/contact":"联系官方 · 灼泥","/apps":"站主推荐 · 灼泥","/apps/lingyou":"灵又 · 灼泥","/games":"小游戏 · 灼泥","/games/fangkuai":"方块跳跳跳 · 灼泥"};
   document.title = TITLES[h] || "灼泥";
+  syncGame(h);
+}
+
+/* ===== 小游戏：进详情页才挂载，离开即卸载 ===== */
+var GAMES = {"fangkuai":{src:"games/fangkuai.html",name:"方块跳跳跳"}};
+var gameShell = document.getElementById("gameShell");
+var gameOn = "";
+function syncGame(h){
+  if(!gameShell) return;
+  var m = h.match(/^\/games\/([a-z0-9-]+)$/);
+  var key = m && GAMES[m[1]] ? m[1] : "";
+  if(key === gameOn) return;
+  gameShell.innerHTML = "";
+  gameOn = key;
+  if(!key) return;
+  var g = GAMES[key];
+  var f = document.createElement("iframe");
+  f.src = g.src;
+  f.title = g.name;
+  f.setAttribute("allow","fullscreen; autoplay");
+  f.addEventListener("load", function(){ try{ f.focus({preventScroll:true}); }catch(e){ f.focus(); } });
+  gameShell.appendChild(f);
 }
 window.addEventListener("hashchange", route);
 route();
